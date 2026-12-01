@@ -7,9 +7,9 @@ Executable doc tests for SemVer parsing and comparison.
 ```mbt check
 ///|
 test {
-  inspect(parse("1.2.3").to_string(), content="1.2.3")
+  inspect(@semver.parse("1.2.3").to_string(), content="1.2.3")
   inspect(
-    parse("1.2.3-alpha.1+build.5").to_string(),
+    @semver.parse("1.2.3-alpha.1+build.5").to_string(),
     content="1.2.3-alpha.1+build.5",
   )
 }
@@ -20,8 +20,8 @@ test {
 ```mbt check
 ///|
 test {
-  let a = parse("1.0.0-rc.1")
-  let b = parse("1.0.0")
+  let a = @semver.parse("1.0.0-rc.1")
+  let b = @semver.parse("1.0.0")
   assert_true(a.compare(b) < 0)
 }
 ```
@@ -31,9 +31,9 @@ test {
 ```mbt check
 ///|
 test {
-  debug_inspect(inc("1.2.3", "patch"), content="Some(\"1.2.4\")")
+  debug_inspect(@semver.inc("1.2.3", "patch"), content="Some(\"1.2.4\")")
   debug_inspect(
-    inc("1.2.3", "prerelease", identifier="beta"),
+    @semver.inc("1.2.3", "prerelease", identifier="beta"),
     content="Some(\"1.2.4-beta.0\")",
   )
 }

@@ -1,41 +1,44 @@
 ///|
 /// Semantic Versioning (SemVer 2.0.0).
+#derive(Debug, Eq, ToJson)
 pub struct SemVer {
-  major : Int
-  minor : Int
-  patch : Int
+  major : Int32
+  minor : Int32
+  patch : Int32
   pre : Array[PreId]
   build : Array[String]
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 /// Pre-release identifier.
+#derive(Debug, Eq, ToJson)
 pub enum PreId {
-  Num(Int)
+  Num(Int32)
   Str(String)
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 /// Errors raised while parsing a SemVer string.
+#derive(Debug, Eq)
 pub suberror SemVerError {
   InvalidFormat(String)
   InvalidNumber(String)
   LeadingZero(String)
   InvalidIdentifier(String)
-} derive(Debug, Eq)
+}
 
 ///|
-pub fn SemVer::new(major : Int, minor : Int, patch : Int) -> SemVer {
-  SemVer::{ major, minor, patch, pre: [], build: [] }
+pub fn SemVer::new(major : Int32, minor : Int32, patch : Int32) -> SemVer {
+  SemVer::{ major, minor, patch, pre: [], build: [], }
 }
 
 ///|
 pub fn SemVer::with_prerelease(
-  major : Int,
-  minor : Int,
-  patch : Int,
+  major : Int32,
+  minor : Int32,
+  patch : Int32,
   label : String,
-  number : Int,
+  number : Int32,
 ) -> SemVer {
   SemVer::{
     major,
@@ -80,7 +83,7 @@ pub fn SemVer::is_prerelease(self : SemVer) -> Bool {
 
 ///|
 /// Compare versions by SemVer precedence rules (build metadata ignored).
-pub fn SemVer::compare(self : SemVer, other : SemVer) -> Int {
+pub fn SemVer::compare(self : SemVer, other : SemVer) -> Int32 {
   let major_cmp = compare_int(self.major, other.major)
   if major_cmp != 0 {
     major_cmp
@@ -100,7 +103,7 @@ pub fn SemVer::compare(self : SemVer, other : SemVer) -> Int {
 }
 
 ///|
-fn compare_int(a : Int, b : Int) -> Int {
+fn compare_int(a : Int32, b : Int32) -> Int32 {
   if a < b {
     -1
   } else if a > b {
@@ -111,7 +114,7 @@ fn compare_int(a : Int, b : Int) -> Int {
 }
 
 ///|
-fn compare_string(a : String, b : String) -> Int {
+fn compare_string(a : String, b : String) -> Int32 {
   let a_chars = a.iter().to_array()
   let b_chars = b.iter().to_array()
   let len = if a_chars.length() < b_chars.length() {
@@ -132,7 +135,7 @@ fn compare_string(a : String, b : String) -> Int {
 }
 
 ///|
-fn compare_char(a : Char, b : Char) -> Int {
+fn compare_char(a : Char, b : Char) -> Int32 {
   if a < b {
     -1
   } else if a > b {
@@ -143,7 +146,7 @@ fn compare_char(a : Char, b : Char) -> Int {
 }
 
 ///|
-fn compare_pre_id(a : PreId, b : PreId) -> Int {
+fn compare_pre_id(a : PreId, b : PreId) -> Int32 {
   match (a, b) {
     (Num(x), Num(y)) => compare_int(x, y)
     (Num(_), Str(_)) => -1
@@ -153,7 +156,7 @@ fn compare_pre_id(a : PreId, b : PreId) -> Int {
 }
 
 ///|
-fn compare_prerelease(a : Array[PreId], b : Array[PreId]) -> Int {
+fn compare_prerelease(a : Array[PreId], b : Array[PreId]) -> Int32 {
   if a.is_empty() && b.is_empty() {
     0
   } else if a.is_empty() {

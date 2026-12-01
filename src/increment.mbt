@@ -28,7 +28,7 @@ fn parse_release_type(release : String) -> ReleaseType? {
 }
 
 ///|
-fn normalize_identifier_base(base : Int) -> Int {
+fn normalize_identifier_base(base : Int32) -> Int32 {
   if base < 0 {
     0
   } else {
@@ -48,10 +48,10 @@ fn parse_identifier_opt(identifier : String?) -> PreId? {
 fn inc_pre_ids(
   current : Array[PreId],
   identifier : PreId?,
-  base : Int,
+  base : Int32,
 ) -> Array[PreId] {
   let next = current.copy()
-  let mut last_numeric : Int? = None
+  let mut last_numeric : Int32? = None
   for i, id in next {
     if id is Num(_) {
       last_numeric = Some(i)
@@ -90,7 +90,7 @@ fn inc_semver(
   version : SemVer,
   release : ReleaseType,
   identifier : PreId?,
-  identifier_base : Int,
+  identifier_base : Int32,
 ) -> SemVer {
   let base = normalize_identifier_base(identifier_base)
   let mut major = version.major
@@ -144,7 +144,7 @@ fn inc_semver(
     ReleaseType::Release => pre = []
     ReleaseType::Pre => pre = inc_pre_ids(version.pre, identifier, base)
   }
-  SemVer::{ major, minor, patch, pre, build: [] }
+  SemVer::{ major, minor, patch, pre, build: [], }
 }
 
 ///|
@@ -152,7 +152,7 @@ pub fn SemVer::inc(
   self : SemVer,
   release : String,
   identifier? : String,
-  identifier_base? : Int = 0,
+  identifier_base~ : Int32 = 0,
 ) -> SemVer? {
   inc_semver_option(self, release, identifier, identifier_base)
 }
@@ -162,7 +162,7 @@ pub fn inc(
   version : String,
   release : String,
   identifier? : String,
-  identifier_base? : Int = 0,
+  identifier_base~ : Int32 = 0,
 ) -> String? {
   match try_parse(version) {
     Ok(value) =>
@@ -179,7 +179,7 @@ fn inc_semver_option(
   version : SemVer,
   release : String,
   identifier : String?,
-  identifier_base : Int,
+  identifier_base : Int32,
 ) -> SemVer? {
   match parse_release_type(release) {
     None => None

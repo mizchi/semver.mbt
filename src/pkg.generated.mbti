@@ -3,43 +3,47 @@ package "mizchi/semver"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
-pub fn inc(String, String, identifier? : String, identifier_base? : Int) -> String?
+pub fn inc(String, String, identifier? : String, identifier_base? : Int32) -> String?
 
 pub fn parse(String) -> SemVer raise SemVerError
 
 pub fn try_parse(String) -> Result[SemVer, SemVerError]
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub suberror SemVerError {
   InvalidFormat(String)
   InvalidNumber(String)
   LeadingZero(String)
   InvalidIdentifier(String)
-} derive(Eq, @debug.Debug)
+}
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub enum PreId {
-  Num(Int)
+  Num(Int32)
   Str(String)
-} derive(Eq, ToJson, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub struct SemVer {
-  major : Int
-  minor : Int
-  patch : Int
+  major : Int32
+  minor : Int32
+  patch : Int32
   pre : Array[PreId]
   build : Array[String]
-} derive(Eq, ToJson, @debug.Debug)
-pub fn SemVer::compare(Self, Self) -> Int
-pub fn SemVer::inc(Self, String, identifier? : String, identifier_base? : Int) -> Self?
+}
+pub fn SemVer::compare(Self, Self) -> Int32
+pub fn SemVer::inc(Self, String, identifier? : String, identifier_base? : Int32) -> Self?
 pub fn SemVer::is_prerelease(Self) -> Bool
-pub fn SemVer::new(Int, Int, Int) -> Self
+pub fn SemVer::new(Int32, Int32, Int32) -> Self
 pub fn SemVer::strip_build(Self) -> Self
 pub fn SemVer::to_string(Self) -> String
-pub fn SemVer::with_prerelease(Int, Int, Int, String, Int) -> Self
+pub fn SemVer::with_prerelease(Int32, Int32, Int32, String, Int32) -> Self
 
 // Type aliases
 

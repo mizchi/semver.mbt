@@ -12,10 +12,11 @@ pub fn parse(input : String) -> SemVer raise SemVerError {
     None => []
     Some(value) => parse_build(value)
   }
-  { major, minor, patch, pre, build }
+  { major, minor, patch, pre, build, }
 }
 
 ///|
+#warnings("-78")
 pub fn try_parse(input : String) -> Result[SemVer, SemVerError] {
   try parse(input) |> Ok catch {
     error => Err(error)
@@ -23,7 +24,7 @@ pub fn try_parse(input : String) -> Result[SemVer, SemVerError] {
 }
 
 ///|
-fn parse_core(value : String) -> (Int, Int, Int) raise SemVerError {
+fn parse_core(value : String) -> (Int32, Int32, Int32) raise SemVerError {
   let parts = split_to_strings(value, ".")
   if parts.length() != 3 {
     raise SemVerError::InvalidFormat("expected MAJOR.MINOR.PATCH")
@@ -66,7 +67,7 @@ fn parse_build_ident(value : String) -> String raise SemVerError {
 }
 
 ///|
-fn parse_numeric_id(value : String, label~ : String) -> Int raise SemVerError {
+fn parse_numeric_id(value : String, label~ : String) -> Int32 raise SemVerError {
   if value is "" {
     raise SemVerError::InvalidNumber("\{label}: empty")
   }
@@ -80,7 +81,7 @@ fn parse_numeric_id(value : String, label~ : String) -> Int raise SemVerError {
 }
 
 ///|
-fn parse_int(value : String, label~ : String) -> Int raise SemVerError {
+fn parse_int(value : String, label~ : String) -> Int32 raise SemVerError {
   @string.parse_int(value) catch {
     _ => raise SemVerError::InvalidNumber(label)
   }
@@ -100,13 +101,13 @@ fn ensure_identifier(value : String, label~ : String) -> Unit raise SemVerError 
 
 ///|
 fn is_identifier_char(c : Char) -> Bool {
-  c is ('0'..='9') || c is ('a'..='z') || c is ('A'..='Z') || c == '-'
+  c is ('0'..<='9') || c is ('a'..<='z') || c is ('A'..<='Z') || c == '-'
 }
 
 ///|
 fn all_digits(value : String) -> Bool {
   for c in value {
-    if !(c is ('0'..='9')) {
+    if !(c is ('0'..<='9')) {
       return false
     }
   }

@@ -2,7 +2,7 @@
 
 ///|
 test "oracle valid compare" {
-  let cases : Array[(String, String, Int)] = [
+  let cases : Array[(String, String, Int32)] = [
     ("0.0.0", "0.0.0", 0),
     ("0.0.0", "0.1.0", -1),
     ("0.0.0", "1.0.0", -1),
@@ -202,8 +202,8 @@ test "oracle valid compare" {
   ]
   for item in cases {
     let (a, b, expected) = item
-    let va = parse(a)
-    let vb = parse(b)
+    let va = @semver.parse(a)
+    let vb = @semver.parse(b)
     assert_eq(va.compare(vb), expected)
   }
 }
@@ -216,7 +216,7 @@ test "oracle invalid parse" {
     "1.0.0-α", "1.0.0+α", "1.0.0+build!",
   ]
   for s in cases {
-    let result = try_parse(s)
+    let result = @semver.try_parse(s)
     assert_true(result is Err(_))
   }
 }
