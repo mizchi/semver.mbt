@@ -1,9 +1,9 @@
 name = "mizchi/semver-component"
 
-version = "0.1.0"
+version = "0.1.1"
 
 supported_targets = "wasm"
 
 import {
-  "mizchi/semver@0.1.2",
+  "mizchi/semver@0.1.3",
 }
