@@ -1,0 +1,10 @@
+import {
+  "mizchi/semver-component/gen/cabi",
+  "mizchi/semver" @lib,
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "wasm": { "export-memory-name": "memory", "heap-start-address": 16 } },
+)

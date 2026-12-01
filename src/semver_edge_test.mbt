@@ -2,9 +2,9 @@
 test "invalid core formats" {
   let cases = ["", "1", "1.0", "1.0.0.0"]
   for s in cases {
-    let result = try_parse(s)
+    let result = @semver.try_parse(s)
     match result {
-      Err(SemVerError::InvalidFormat(msg)) =>
+      Err(@semver.SemVerError::InvalidFormat(msg)) =>
         assert_eq(msg, "expected MAJOR.MINOR.PATCH")
       _ => fail("expected InvalidFormat")
     }
@@ -23,9 +23,10 @@ test "invalid prerelease/build empty segments" {
   ]
   for item in cases {
     let (s, expected) = item
-    let result = try_parse(s)
+    let result = @semver.try_parse(s)
     match result {
-      Err(SemVerError::InvalidIdentifier(msg)) => assert_eq(msg, expected)
+      Err(@semver.SemVerError::InvalidIdentifier(msg)) =>
+        assert_eq(msg, expected)
       _ => fail("expected InvalidIdentifier")
     }
   }
@@ -41,9 +42,10 @@ test "invalid identifier characters" {
   ]
   for item in cases {
     let (s, expected) = item
-    let result = try_parse(s)
+    let result = @semver.try_parse(s)
     match result {
-      Err(SemVerError::InvalidIdentifier(msg)) => assert_eq(msg, expected)
+      Err(@semver.SemVerError::InvalidIdentifier(msg)) =>
+        assert_eq(msg, expected)
       _ => fail("expected InvalidIdentifier")
     }
   }
@@ -59,9 +61,9 @@ test "leading zeros" {
   ]
   for item in cases {
     let (s, expected) = item
-    let result = try_parse(s)
+    let result = @semver.try_parse(s)
     match result {
-      Err(SemVerError::LeadingZero(value)) => assert_eq(value, expected)
+      Err(@semver.SemVerError::LeadingZero(value)) => assert_eq(value, expected)
       _ => fail("expected LeadingZero")
     }
   }
@@ -69,23 +71,23 @@ test "leading zeros" {
 
 ///|
 test "build metadata ignored in compare" {
-  let a = parse("1.0.0+1")
-  let b = parse("1.0.0+2")
-  let c = parse("1.0.0-alpha+1")
-  let d = parse("1.0.0-alpha+2")
+  let a = @semver.parse("1.0.0+1")
+  let b = @semver.parse("1.0.0+2")
+  let c = @semver.parse("1.0.0-alpha+1")
+  let d = @semver.parse("1.0.0-alpha+2")
   assert_eq(a.compare(b), 0)
   assert_eq(c.compare(d), 0)
 }
 
 ///|
 test "prerelease lexicographic and numeric ordering" {
-  let a = parse("1.0.0-alpha")
-  let b = parse("1.0.0-alpha.0")
-  let c = parse("1.0.0-alpha-1")
-  let d = parse("1.0.0-alpha.9")
-  let e = parse("1.0.0-alpha.10")
-  let f = parse("1.0.0-alpha.9a")
-  let g = parse("1.0.0-beta")
+  let a = @semver.parse("1.0.0-alpha")
+  let b = @semver.parse("1.0.0-alpha.0")
+  let c = @semver.parse("1.0.0-alpha-1")
+  let d = @semver.parse("1.0.0-alpha.9")
+  let e = @semver.parse("1.0.0-alpha.10")
+  let f = @semver.parse("1.0.0-alpha.9a")
+  let g = @semver.parse("1.0.0-beta")
   assert_true(a.compare(b) < 0)
   assert_true(a.compare(c) < 0)
   assert_true(d.compare(e) < 0)

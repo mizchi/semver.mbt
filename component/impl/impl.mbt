@@ -5,7 +5,11 @@
 pub(all) struct SemverImpl {}
 
 ///|
-pub impl Exports for SemverImpl with compare_versions(self, version_a : String, version_b : String) -> Int {
+pub impl Exports for SemverImpl with fn compare_versions(
+  self,
+  version_a : String,
+  version_b : String,
+) -> Int32 {
   let _ = self
   let a = @lib.try_parse(version_a)
   let b = @lib.try_parse(version_b)
@@ -16,7 +20,11 @@ pub impl Exports for SemverImpl with compare_versions(self, version_a : String, 
 }
 
 ///|
-pub impl Exports for SemverImpl with increment_version(self, version_str : String, release_type : String) -> String {
+pub impl Exports for SemverImpl with fn increment_version(
+  self,
+  version_str : String,
+  release_type : String,
+) -> String {
   let _ = self
   match @lib.inc(version_str, release_type) {
     Some(result) => result
@@ -25,7 +33,10 @@ pub impl Exports for SemverImpl with increment_version(self, version_str : Strin
 }
 
 ///|
-pub impl Exports for SemverImpl with is_prerelease(self, version_str : String) -> Bool {
+pub impl Exports for SemverImpl with fn is_prerelease(
+  self,
+  version_str : String,
+) -> Bool {
   let _ = self
   match @lib.try_parse(version_str) {
     Ok(v) => v.is_prerelease()
@@ -34,7 +45,10 @@ pub impl Exports for SemverImpl with is_prerelease(self, version_str : String) -
 }
 
 ///|
-pub impl Exports for SemverImpl with parse_version(self, version_str : String) -> String {
+pub impl Exports for SemverImpl with fn parse_version(
+  self,
+  version_str : String,
+) -> String {
   let _ = self
   match @lib.try_parse(version_str) {
     Ok(v) => v.to_string()
@@ -44,5 +58,5 @@ pub impl Exports for SemverImpl with parse_version(self, version_str : String) -
 
 ///|
 fn init {
-  register(SemverImpl::{})
+  register(SemverImpl::{ })
 }

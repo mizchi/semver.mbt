@@ -52,7 +52,7 @@ fn keep_prerelease(version : @semver.SemVer) -> @semver.SemVer {
 fn with_prerelease(
   version : @semver.SemVer,
   label : String,
-  number : Int,
+  number : Int32,
 ) -> @semver.SemVer {
   @semver.SemVer::with_prerelease(
     version.major,
@@ -67,7 +67,7 @@ fn with_prerelease(
 fn get_prerelease(
   version : @semver.SemVer,
   label : String,
-  base : Int,
+  base : Int32,
 ) -> @semver.SemVer {
   match version.pre {
     [@semver.PreId::Str(name), @semver.PreId::Num(_), ..] if name == label =>
@@ -138,7 +138,7 @@ fn to_output(version : @semver.SemVer) -> String {
 }
 
 ///|
-fn parse_non_neg_int(value : String) -> Int? {
+fn parse_non_neg_int(value : String) -> Int32? {
   try {
     let num = @string.parse_int(value)
     if num >= 0 {
@@ -155,10 +155,10 @@ fn parse_non_neg_int(value : String) -> Int? {
 fn parse_init_options(
   args : ArrayView[String],
   release : String,
-  alpha : Int,
-  beta : Int,
-  rc : Int,
-) -> Result[(String, Int, Int, Int), String] {
+  alpha : Int32,
+  beta : Int32,
+  rc : Int32,
+) -> Result[(String, Int32, Int32, Int32), String] {
   match args {
     [] => Ok((release, alpha, beta, rc))
     ["-r", value, .. rest] => parse_init_options(rest, value, alpha, beta, rc)

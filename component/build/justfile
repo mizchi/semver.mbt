@@ -6,11 +6,11 @@ default:
 
 # Build the wasm module
 build:
-    moon build --target wasm --directory ..
+    moon build ../impl --target wasm --release
 
 # Create wasm component from built module
 component: build
-    wasm-tools component embed ../../wit/world.wit ../target/wasm/release/build/impl/impl.wasm --world semver-world -o component-embedded.wasm
+    wasm-tools component embed ../../wit/world.wit ../../_build/wasm/release/build/mizchi/semver-component/impl/impl.wasm --world semver-world -o component-embedded.wasm
     wasm-tools component new component-embedded.wasm -o component.wasm
     rm component-embedded.wasm
 
@@ -18,6 +18,11 @@ component: build
 validate: component
     wasm-tools validate --features component-model component.wasm
     wasm-tools component wit component.wasm
+
+# Run a real component in a Node host
+test: validate
+    npm exec --yes --package=@bytecodealliance/jco@1.15.4 -- jco transpile component.wasm --name semver -o gen
+    node ../test/smoke.mjs
 
 # Publish to wa.dev registry
 publish: validate
